@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Mini Clone</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="nav-logo border"><div class="logo"></div></div>
+        <div class="nav-address border">
+            <p class="add-1">Deliver to</p>
+            <div class="add-icon"><i class="fa-solid fa-location-dot"></i><p class="add-2">Pakistan</p></div>
+        </div>
+        <div class="nav-search">
+            <select class="search-select" id="category-filter">
+                <option value="all">All</option>
+                <option value="clothes">Clothes</option>
+                <option value="health">Health & Personal Care</option>
+                <option value="furniture">Furniture</option>
+                <option value="electronics">Electronics</option>
+                <option value="makeup">Make Up</option>
+                <option value="animals">Animals</option>
+                <option value="drawing">Drawing Items</option>
+                <option value="dresses">Dresses</option>
+            </select>
+            <input id="search-input" placeholder="Search Amazon" class="search">
+            <div class="search-icon" id="search-btn"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <select id="sort-products">
+                <option value="default">Sort By</option>
+                <option value="name">Name A-Z</option>
+                <option value="price">Price Low-High</option>
+            </select>
+        </div>
+
+        <div class="nav-signin border" id="account">
+            <p><span>Hello, sign in</span></p>
+            <p class="nav-bold">Account & Lists</p>
+            <div class="dropdown" id="account-dropdown">
+                <p>Sign In</p>
+                <p>Your Orders</p>
+                <p>Wishlist</p>
+            </div>
+        </div>
+
+        <div class="nav-orders border">
+            <p><span>Returns</span></p>
+            <p class="nav-bold">& Orders</p>
+        </div>
+
+        <div class="nav-cart border" id="cart">
+            <i class="fa-solid fa-cart-shopping"></i> Cart <span id="cart-count">0</span>
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-all"><i class="fa-solid fa-bars"></i> All</div>
+        <div class="panel-ops">
+            <p>Today's Deals</p>
+            <p>Customer Service</p>
+            <p>Registry</p>
+            <p>Gift Cards</p>
+            <p>Sell</p>
+        </div>
+        <div class="panel-deals">Shop deals in Electronics</div>
+    </div>
+</header>
+
+<section class="hero-section">
+    <div class="hero-msg">
+        <p>You are on amazon.com. You can also shop on Amazon Pakistan for millions of products.
+            <a href="#">Click here to go to amazon.pk</a></p>
+    </div>
+</section>
+
+<section class="shop-section" id="product-section">
+    <!-- Example product box -->
+    <div class="box" data-name="Clothes" data-category="clothes" data-price="25">
+        <h2>Clothes</h2>
+        <div class="box-img" style="background-image:url('box1_image.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+
+    <div class="box" data-name="Health & Personal Care" data-category="health" data-price="15">
+        <h2>Health & Personal Care</h2>
+        <div class="box-img" style="background-image:url('box2_image.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+
+    <div class="box" data-name="Furniture" data-category="furniture" data-price="50">
+        <h2>Furniture</h2>
+        <div class="box-img" style="background-image:url('box3_image.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+
+    <div class="box" data-name="Electronics" data-category="electronics" data-price="80">
+        <h2>Electronics</h2>
+        <div class="box-img" style="background-image:url('box4_image.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+
+    <div class="box" data-name="Make Up" data-category="makeup" data-price="30">
+        <h2>Make Up</h2>
+        <div class="box-img" style="background-image:url('box5_image.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+
+    <div class="box" data-name="Animals" data-category="animals" data-price="20">
+        <h2>Animals</h2>
+        <div class="box-img" style="background-image:url('box6_image.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+
+    <div class="box" data-name="Drawing Items" data-category="drawing" data-price="10">
+        <h2>Drawing Items</h2>
+        <div class="box-img" style="background-image:url('box7_image.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+
+    <div class="box" data-name="Dresses" data-category="dresses" data-price="40">
+        <h2>Dresses</h2>
+        <div class="box-img" style="background-image:url('box8_image.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Shoes" data-category="Shoes" data-price="35">
+        <h2>Shoes</h2>
+        <div class="box-img" style="background-image:url('box9.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Bed Sheet" data-category="Bed Sheet" data-price="120">
+        <h2>Bed Sheet</h2>
+        <div class="box-img" style="background-image:url('box10.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Bag" data-category="Bag" data-price="5">
+        <h2>Bag</h2>
+        <div class="box-img" style="background-image:url('box11.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Cap" data-category="Cap" data-price="12">
+        <h2>Cap</h2>
+        <div class="box-img" style="background-image:url('box12.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Mobile Stand" data-category="Mobile Stand" data-price="25">
+        <h2>Mobile Stand</h2>
+        <div class="box-img" style="background-image:url('box13.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Mug" data-category="Mug" data-price="7">
+        <h2>Mug</h2>
+        <div class="box-img" style="background-image:url('box14.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Wall mounted" data-category="Wall mounted" data-price="20">
+        <h2>Wall Mounted</h2>
+        <div class="box-img" style="background-image:url('box15.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="LCD" data-category="LCD" data-price="500">
+        <h2>LCD</h2>
+        <div class="box-img" style="background-image:url('box16.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Cloth Hanger" data-category="Cloth Hanger" data-price="12">
+        <h2>Cloth Hanger</h2>
+        <div class="box-img" style="background-image:url('box17.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Headphones" data-category="Headphones" data-price="150">
+        <h2>Headphones</h2>
+        <div class="box-img" style="background-image:url('box18.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Cupboard" data-category="Cupboard" data-price="200">
+        <h2>Cupboard</h2>
+        <div class="box-img" style="background-image:url('box19.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Cycle" data-category="Cycle" data-price="100">
+        <h2>Cycle</h2>
+        <div class="box-img" style="background-image:url('box20.webp');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Gaming PC" data-category="Gaming PC" data-price="350">
+        <h2>Gaming PC</h2>
+        <div class="box-img" style="background-image:url('box21.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Mirror" data-category="Mirror" data-price="60">
+        <h2>Mirror</h2>
+        <div class="box-img" style="background-image:url('box22.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Learning toys" data-category="Learning toys" data-price="80">
+        <h2>Learning toys</h2>
+        <div class="box-img" style="background-image:url('box23.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Home decor" data-category="Home decor" data-price="45">
+        <h2>Home Decor</h2>
+        <div class="box-img" style="background-image:url('box24.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Watch for mens" data-category="Watch for mens" data-price="90">
+        <h2>Watches For Mens</h2>
+        <div class="box-img" style="background-image:url('box25.webp');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Wallet for Mens" data-category="Wallet for mens" data-price="70">
+        <h2>Wallet For Mens</h2>
+        <div class="box-img" style="background-image:url('box26.jpg');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="Glasses for mens" data-category="Glasses for mens" data-price="40">
+        <h2>Glasses For Mens</h2>
+        <div class="box-img" style="background-image:url('box27.webp');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+    <div class="box" data-name="lens care" data-category="lens care" data-price="15">
+        <h2>Lens Care</h2>
+        <div class="box-img" style="background-image:url('box28.webp');"></div>
+        <p class="see-more">See more</p>
+        <button class="add-cart">Add to Cart</button>
+        <button class="add-wishlist"><i class="fa-solid fa-heart"></i></button>
+    </div>
+</section>
+
+
+<!-- CART MODAL -->
+<div id="cart-modal" class="cart-modal">
+    <div class="cart-content">
+        <span class="close-btn">&times;</span>
+        <h2>Your Cart</h2>
+        <ul id="cart-items"></ul>
+        <p id="cart-empty">Cart is empty</p>
+        <p>Total: $<span id="cart-total">0</span></p>
+    </div>
+</div>
+
+<!-- SEE MORE MODAL -->
+<div id="see-modal" class="cart-modal">
+    <div class="cart-content">
+        <span class="close-btn">&times;</span>
+        <h2 id="see-title">Product</h2>
+        <img id="see-image" src="" alt="" style="width:100%;height:200px;object-fit:cover;margin-bottom:10px;">
+        <p id="see-desc">This is a demo description.</p>
+    </div>
+</div>
+<div class="nav-signin border" id="account">
+    <a href="signin.html" style="text-decoration:none; color:inherit;">
+        <p><span>Hello, sign in</span></p>
+        <p class="nav-bold">Account & Lists</p>
+    </a>
+</div>
+
+<footer>
+    <div class="foot-panel1">Back to Top</div>
+    <div class="foot-panel2">
+        <ul><p>Get to Know Us</p><a>About Amazon</a><a>Careers</a><a>Blogs</a>
+        <a>Investor Relation</a><a>Amazon Device</a><a>Amazon Science</a></ul>
+        <ul><p>Make money with Us</p><a>Sell product on Amazon</a><a>Sell on Amazon Business</a>
+        <a>Sell App on Amazon</a><a>Become an Affiliate</a><a>Advertise Your Product</a>
+    <a>Host An Amazon Hub</a><a>Self-Publish with us</a><a>See more Money with us</a></ul>
+        <ul><p>Amazon Payment Product</p><a>Amazon Bussiness Card</a><a>Shop with points</a>
+        <a>Reload Your Balance</a><a>Amazon Currency Convertor</a></ul>
+        <ul><p>Let us help you</p><a>Amazon and covid-19</a><a>Your Account</a><a>Your Orders</a>
+        <a>Shipping rates & policies</a><a>Return & Replacement</a><a>Manage Your Content & Devices</a><a>Help</a></ul>
+    </div>
+    <div class="foot-panel3"><div class="logo"></div></div>
+    <div class="foot-panel4"><p>© 2026 Amazon Clone</p></div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
